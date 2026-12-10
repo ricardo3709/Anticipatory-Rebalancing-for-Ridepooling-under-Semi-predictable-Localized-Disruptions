@@ -1,0 +1,43 @@
+#!/bin/bash
+#PBS -N disruption_arm
+#PBS -P PROJECT
+#PBS -q normalsr
+#PBS -l ncpus=104
+#PBS -l mem=500GB
+#PBS -l jobfs=100GB
+#PBS -l walltime=24:00:00
+#PBS -l storage=scratch/PROJECT
+#PBS -l wd
+#PBS -j oe
+
+# One full Sapphire Rapids node (104 cores, 500 GB) running one task group of
+# one experiment arm.
+#
+# The runner (NCI/main_parallel_nci.py) is a single-node multiprocessing pool,
+# so scale-out is done by submitting several of these jobs, one per task
+# group, not by asking for more cores in one job. Ten jobs = 1,040 cores.
+# Single-node jobs also keep the 48 h walltime ceiling of normalsr (a single
+# job of 1,040 cores or more is capped at 24 h) and fail independently.
+#
+# Normally submitted through NCI/submit_block.sh. By hand, from the repo root:
+#   qsub -v SIM_RUN_SPEC=experiments/<dir>/<arm>.json NCI/run_arm_normalsr_fullnode.pbs
+#   qsub -v SIM_RUN_SPEC=...,NCI_TASK_GROUP_INDEX=0,NCI_TASK_GROUP_COUNT=2 NCI/run_arm_normalsr_fullnode.pbs
+#
+# Worker processes per node. 96 workers on 500 GB is about 5 GB per worker;
+# lower it (qsub -v ...,NCI_WORKER_PROCESSES=72) if a test run shows a higher
+# peak memory per run. Every worker holds one Gurobi token while it runs.
+: "${NCI_WORKER_PROCESSES:=96}"
+export NCI_WORKER_PROCESSES
+
+set -euo pipefail
+
+PROJECT_ROOT="${PBS_O_WORKDIR:-$PWD}"
+BODY="${PROJECT_ROOT}/NCI/run_disruption_parallel_sr.pbs"
+if [[ ! -f "${BODY}" ]]; then
+    echo "Submit from the repository root; not found: ${BODY}" >&2
+    exit 4
+fi
+
+# The job body (environment, licence test, run-spec checks, launch) is shared
+# with the 72-core script; its #PBS lines are ignored when run this way.
+exec bash "${BODY}"

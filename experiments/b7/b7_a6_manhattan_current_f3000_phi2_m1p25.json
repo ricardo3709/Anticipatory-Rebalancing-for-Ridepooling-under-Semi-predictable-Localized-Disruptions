@@ -1,0 +1,26 @@
+{
+  "ARM_ID": "b7_a6_manhattan_current_f3000_phi2_m1p25",
+  "DESCRIPTION": "B7 DP matched to OB's dispatch count: Manhattan, CURRENT, fleet 3000, phi 2, requirement scale 0.468 = 1.25 x guess 0.3745 (OB 3031.08 / DP 8094.5 dispatches per run), 12 series.",
+  "MAP_NAME": "Manhattan",
+  "SCENARIO": {
+    "FAMILY": "CURRENT"
+  },
+  "POLICY": "DP",
+  "BASE_REBALANCER": "NJO",
+  "ANTICIPATORY_INCLUDE_WORKING_VEHICLES": true,
+  "FORECAST_ERROR": {
+    "level_id": "PF",
+    "ds_max_m": 0,
+    "dt_std_s": 0
+  },
+  "KAPPA_CALIBRATION_FILE": "calibration/kappa_manhattan.json",
+  "REQUIREMENT_SCALE": 0.468,
+  "SURGE_EPSILON_LIST": [
+    2.0
+  ],
+  "FLEET_SIZE_LIST": [
+    3000
+  ],
+  "NUM_DISRUPTION_SERIES": 12,
+  "REPEAT_SIMULATION": 1
+}

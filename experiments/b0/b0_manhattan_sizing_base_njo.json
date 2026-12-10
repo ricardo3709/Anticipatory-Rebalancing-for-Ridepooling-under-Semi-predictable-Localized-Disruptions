@@ -1,0 +1,25 @@
+{
+  "ARM_ID": "b0_manhattan_sizing_base_njo",
+  "DESCRIPTION": "B0 fleet sizing (E14): Manhattan, POLICY=NONE, benchmark NJO, no events, full-length runs.",
+  "MAP_NAME": "Manhattan",
+  "SCENARIO": {
+    "FAMILY": "NO_EVENTS"
+  },
+  "POLICY": "NONE",
+  "BASE_REBALANCER": "NJO",
+  "SURGE_EPSILON_LIST": [
+    1.0
+  ],
+  "FLEET_SIZE_LIST": [
+    1500,
+    1750,
+    2000,
+    2500,
+    2750,
+    3000,
+    3250,
+    3500
+  ],
+  "NUM_DISRUPTION_SERIES": 1,
+  "REPEAT_SIMULATION": 1
+}

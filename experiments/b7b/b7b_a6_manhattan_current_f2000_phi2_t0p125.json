@@ -1,0 +1,26 @@
+{
+  "ARM_ID": "b7b_a6_manhattan_current_f2000_phi2_t0p125",
+  "DESCRIPTION": "B7 second sweep, DP matched to OB's dispatch count: Manhattan, CURRENT, fleet 2000, phi 2, requirement scale 0.125 (OB 1607.25 dispatches per run), 12 series.",
+  "MAP_NAME": "Manhattan",
+  "SCENARIO": {
+    "FAMILY": "CURRENT"
+  },
+  "POLICY": "DP",
+  "BASE_REBALANCER": "NJO",
+  "ANTICIPATORY_INCLUDE_WORKING_VEHICLES": true,
+  "FORECAST_ERROR": {
+    "level_id": "PF",
+    "ds_max_m": 0,
+    "dt_std_s": 0
+  },
+  "KAPPA_CALIBRATION_FILE": "calibration/kappa_manhattan.json",
+  "REQUIREMENT_SCALE": 0.125,
+  "SURGE_EPSILON_LIST": [
+    2.0
+  ],
+  "FLEET_SIZE_LIST": [
+    2000
+  ],
+  "NUM_DISRUPTION_SERIES": 12,
+  "REPEAT_SIMULATION": 1
+}

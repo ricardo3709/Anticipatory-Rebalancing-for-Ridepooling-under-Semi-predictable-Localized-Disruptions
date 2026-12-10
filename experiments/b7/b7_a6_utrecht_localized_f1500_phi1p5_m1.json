@@ -1,0 +1,26 @@
+{
+  "ARM_ID": "b7_a6_utrecht_localized_f1500_phi1p5_m1",
+  "DESCRIPTION": "B7 DP matched to OB's dispatch count: Utrecht, LOCALIZED, fleet 1500, phi 1.5, requirement scale 0.362 = 1 x guess 0.3621 (OB 324.92 / DP 897.42 dispatches per run), 12 series.",
+  "MAP_NAME": "Utrecht",
+  "SCENARIO": {
+    "FAMILY": "LOCALIZED"
+  },
+  "POLICY": "DP",
+  "BASE_REBALANCER": "NJO",
+  "ANTICIPATORY_INCLUDE_WORKING_VEHICLES": true,
+  "FORECAST_ERROR": {
+    "level_id": "PF",
+    "ds_max_m": 0,
+    "dt_std_s": 0
+  },
+  "KAPPA_CALIBRATION_FILE": "calibration/kappa_utrecht.json",
+  "REQUIREMENT_SCALE": 0.362,
+  "SURGE_EPSILON_LIST": [
+    1.5
+  ],
+  "FLEET_SIZE_LIST": [
+    1500
+  ],
+  "NUM_DISRUPTION_SERIES": 12,
+  "REPEAT_SIMULATION": 1
+}

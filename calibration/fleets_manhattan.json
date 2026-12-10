@@ -1,0 +1,112 @@
+{
+  "by_base_rebalancer": {
+    "NJO": {
+      "main_low_rej": {
+        "fleet": 2900,
+        "how": "interpolated"
+      },
+      "main_mid_rej": {
+        "fleet": 2400,
+        "how": "interpolated"
+      },
+      "monotone_decreasing": true,
+      "points": {
+        "1500": 0.38402457757296465,
+        "1750": 0.28401122019635344,
+        "2000": 0.18827222333533694,
+        "2500": 0.07116142389634676,
+        "2750": 0.05306217858812529,
+        "3000": 0.03790155613437521,
+        "3250": 0.03199091698390436,
+        "3500": 0.026614572897882854
+      },
+      "stress": {
+        "fleet": 1900,
+        "how": "interpolated"
+      },
+      "targets": {
+        "main_low_rej": 0.05,
+        "main_mid_rej": 0.1,
+        "stress": 0.25
+      }
+    },
+    "NONE": {
+      "main_low_rej": {
+        "fleet": 3000,
+        "how": "interpolated"
+      },
+      "main_mid_rej": {
+        "fleet": 2500,
+        "how": "interpolated"
+      },
+      "monotone_decreasing": true,
+      "points": {
+        "1500": 0.39133774126761506,
+        "1750": 0.3022440392706872,
+        "2000": 0.20967741935483872,
+        "2500": 0.080812128497963,
+        "2750": 0.06227876844987645,
+        "3000": 0.04608294930875576,
+        "3250": 0.038035129900487546,
+        "3500": 0.033460228411140054
+      },
+      "stress": {
+        "fleet": 1900,
+        "how": "interpolated"
+      },
+      "targets": {
+        "main_low_rej": 0.05,
+        "main_mid_rej": 0.1,
+        "stress": 0.25
+      }
+    }
+  },
+  "city": "Manhattan",
+  "recommended": {
+    "main_low_rej": {
+      "fleet": 3000,
+      "how": "chosen 1 Dec 2026 (grid fleet)",
+      "rejection_njo": 0.03790155613437521
+    },
+    "main_mid_rej": {
+      "fleet": 2500,
+      "how": "chosen 1 Dec 2026 (grid fleet)",
+      "rejection_njo": 0.07116142389634676
+    },
+    "monotone_decreasing": true,
+    "points": {
+      "1500": 0.38402457757296465,
+      "1750": 0.28401122019635344,
+      "2000": 0.18827222333533694,
+      "2500": 0.07116142389634676,
+      "2750": 0.05306217858812529,
+      "3000": 0.03790155613437521,
+      "3250": 0.03199091698390436,
+      "3500": 0.026614572897882854
+    },
+    "stress": {
+      "fleet": 2000,
+      "how": "chosen 1 Dec 2026 (grid fleet)",
+      "rejection_njo": 0.18827222333533694
+    },
+    "targets": {
+      "main_low_rej": 0.05,
+      "main_mid_rej": 0.1,
+      "stress": 0.25
+    }
+  },
+  "recommended_by_script": {
+    "main_low_rej": {
+      "fleet": 2900,
+      "how": "interpolated"
+    },
+    "main_mid_rej": {
+      "fleet": 2400,
+      "how": "interpolated"
+    },
+    "stress": {
+      "fleet": 1900,
+      "how": "interpolated"
+    }
+  }
+}

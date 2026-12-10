@@ -1,0 +1,157 @@
+#!/bin/bash
+#PBS -N disruption_parallel_sr
+#PBS -P PROJECT
+#PBS -q normalsr
+#PBS -l ncpus=72
+#PBS -l mem=320GB
+#PBS -l jobfs=100GB
+#PBS -l walltime=02:00:00
+#PBS -l storage=scratch/PROJECT
+#PBS -l wd
+#PBS -j oe
+
+set -euo pipefail
+
+# Submit from the repository root with:
+#   qsub -v SIM_RUN_SPEC=experiments/<arm>.json NCI/run_disruption_parallel_sr.pbs
+#
+# Tune actual worker count without editing this file:
+#   qsub -v NCI_WORKER_PROCESSES=72 NCI/run_disruption_parallel_sr.pbs
+#
+# For manual split runs:
+#   qsub -v NCI_TASK_GROUP_INDEX=0,NCI_TASK_GROUP_COUNT=4 NCI/run_disruption_parallel_sr.pbs
+#   qsub -v NCI_TASK_GROUP_INDEX=1,NCI_TASK_GROUP_COUNT=4 NCI/run_disruption_parallel_sr.pbs
+#   qsub -v NCI_TASK_GROUP_INDEX=2,NCI_TASK_GROUP_COUNT=4 NCI/run_disruption_parallel_sr.pbs
+#   qsub -v NCI_TASK_GROUP_INDEX=3,NCI_TASK_GROUP_COUNT=4 NCI/run_disruption_parallel_sr.pbs
+
+module load python3/3.11.0
+
+: "${NCI_PYTHON_VENV:=$HOME/.venvs/disruption-r1}"
+
+if [[ -n "${NCI_PYTHON_VENV:-}" ]]; then
+    if [[ ! -f "${NCI_PYTHON_VENV}/bin/activate" ]]; then
+        echo "Python virtual environment not found: ${NCI_PYTHON_VENV}" >&2
+        exit 2
+    fi
+
+    . "${NCI_PYTHON_VENV}/bin/activate"
+fi
+
+# University of Sydney Gurobi token-server licence configuration (default;
+# a GRB_LICENSE_FILE passed with qsub -v takes precedence).
+: "${GRB_LICENSE_FILE:=$HOME/gurobi.lic}"
+export GRB_LICENSE_FILE
+
+if [[ ! -r "${GRB_LICENSE_FILE}" ]]; then
+    echo "Gurobi licence file not found or unreadable:" >&2
+    echo "${GRB_LICENSE_FILE}" >&2
+    exit 3
+fi
+
+# Prevent individual numerical libraries and Gurobi instances from
+# spawning additional threads inside each worker process.
+export OMP_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1
+export MKL_NUM_THREADS=1
+export VECLIB_MAXIMUM_THREADS=1
+export NUMEXPR_NUM_THREADS=1
+export NCI_GUROBI_THREADS=1
+
+: "${NCI_TASK_GROUP_INDEX:=0}"
+: "${NCI_TASK_GROUP_COUNT:=1}"
+: "${NCI_WORKER_PROCESSES:=72}"
+
+PROJECT_ROOT="${PBS_O_WORKDIR:-$PWD}"
+
+if [[ ! -d "${PROJECT_ROOT}/Simulator_Disruption" \
+      && -d "${PROJECT_ROOT}/../Simulator_Disruption" ]]; then
+    PROJECT_ROOT="$(cd "${PROJECT_ROOT}/.." && pwd)"
+fi
+
+if [[ ! -d "${PROJECT_ROOT}/Simulator_Disruption" ]]; then
+    echo "Could not locate Simulator_Disruption under ${PROJECT_ROOT}" >&2
+    exit 4
+fi
+
+cd "${PROJECT_ROOT}"
+mkdir -p NCI/logs
+
+# Experiment arm. Every job runs exactly one arm, given by its run spec:
+#   qsub -v SIM_RUN_SPEC=experiments/<arm>.json <this script>
+# Combine with other variables as -v SIM_RUN_SPEC=...,NCI_TASK_GROUP_INDEX=0,...
+if [[ -z "${SIM_RUN_SPEC:-}" ]]; then
+    echo "SIM_RUN_SPEC is not set; submit with: qsub -v SIM_RUN_SPEC=experiments/<arm>.json" >&2
+    exit 5
+fi
+if [[ ! -f "${SIM_RUN_SPEC}" ]]; then
+    echo "Run spec not found (relative to ${PROJECT_ROOT}): ${SIM_RUN_SPEC}" >&2
+    exit 5
+fi
+SIM_RUN_SPEC="$(cd "$(dirname "${SIM_RUN_SPEC}")" && pwd)/$(basename "${SIM_RUN_SPEC}")"
+export SIM_RUN_SPEC
+
+LOG_FILE="NCI/logs/${PBS_JOBID:-manual}.log"
+
+echo "============================================================"
+echo "Job ID:          ${PBS_JOBID:-manual}"
+echo "Host:            $(hostname)"
+echo "Project root:    ${PROJECT_ROOT}"
+echo "Python:          $(command -v python3)"
+echo "PBS_NCPUS:       ${PBS_NCPUS:-unset}"
+echo "Workers:         ${NCI_WORKER_PROCESSES}"
+echo "Task group:      ${NCI_TASK_GROUP_INDEX}/${NCI_TASK_GROUP_COUNT}"
+echo "Run spec:        ${SIM_RUN_SPEC}"
+echo "Gurobi licence:  ${GRB_LICENSE_FILE}"
+echo "Log file:        ${LOG_FILE}"
+echo "Start time:      $(date)"
+echo "============================================================"
+
+# Fail immediately if gurobipy is unavailable or the token-server
+# licence cannot be reached from the compute node.
+python3 - <<'PY'
+import os
+import sys
+
+try:
+    import gurobipy as gp
+except Exception as exc:
+    print(f"Failed to import gurobipy: {exc}", file=sys.stderr)
+    raise
+
+print("GRB_LICENSE_FILE:", os.environ.get("GRB_LICENSE_FILE"))
+print("Gurobi version:", ".".join(map(str, gp.gurobi.version())))
+
+model = None
+
+try:
+    model = gp.Model("nci_license_test")
+    model.Params.OutputFlag = 0
+    model.Params.Threads = 1
+
+    x = model.addVar(lb=0.0, ub=1.0, name="x")
+    model.setObjective(x, gp.GRB.MAXIMIZE)
+    model.optimize()
+
+    if model.Status != gp.GRB.OPTIMAL:
+        raise RuntimeError(
+            f"Gurobi test model did not solve optimally; status={model.Status}"
+        )
+
+    print("Gurobi licence test successful.")
+    print("Test objective:", model.ObjVal)
+
+finally:
+    if model is not None:
+        model.dispose()
+PY
+
+echo "Starting disruption simulation at $(date)"
+
+python3 NCI/main_parallel_nci.py \
+    --processes "${NCI_WORKER_PROCESSES}" \
+    --task-group-index "${NCI_TASK_GROUP_INDEX}" \
+    --task-group-count "${NCI_TASK_GROUP_COUNT}" \
+    > "${LOG_FILE}" 2>&1
+
+echo "Simulation completed at $(date)"
+echo "Main log written to ${LOG_FILE}"

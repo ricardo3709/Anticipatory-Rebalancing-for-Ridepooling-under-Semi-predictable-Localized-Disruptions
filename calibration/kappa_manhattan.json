@@ -1,0 +1,286 @@
+{
+  "city": "Manhattan",
+  "fleets": {
+    "1500": {
+      "kappa_dis": 1.1269995400419073,
+      "kappa_normal": 1.3314357402592039,
+      "occupancy_normal": 2.250642677999164,
+      "occupancy_nowalk": 2.136159566335395,
+      "runs": {
+        "nowalk": [
+          {
+            "loaded_s": 8633400.0,
+            "non_idle_s": 8805150.0,
+            "occupancy": 2.136159566335395,
+            "pax_picked_up": 16539,
+            "pax_seconds": 18442320.0,
+            "productivity": 1.1269995400419073,
+            "run": "Simulator_Disruption/runs/b0_manhattan_kappa_nowalk/phi1p0_fleet1500_day8_series000_rep0",
+            "slice_duration": 600.0
+          }
+        ],
+        "walk": [
+          {
+            "loaded_s": 8612400.0,
+            "non_idle_s": 8716305.0,
+            "occupancy": 2.250642677999164,
+            "pax_picked_up": 19342,
+            "pax_seconds": 19383435.0,
+            "productivity": 1.3314357402592039,
+            "run": "Simulator_Disruption/runs/b0_manhattan_sizing_base_njo/phi1p0_fleet1500_day8_series000_rep0",
+            "slice_duration": 600.0
+          }
+        ]
+      }
+    },
+    "1750": {
+      "kappa_dis": 1.140477287167631,
+      "kappa_normal": 1.3534752558685237,
+      "occupancy_normal": 2.2256593594146947,
+      "occupancy_nowalk": 2.139430158027593,
+      "runs": {
+        "nowalk": [
+          {
+            "loaded_s": 9929595.0,
+            "non_idle_s": 10127865.0,
+            "occupancy": 2.139430158027593,
+            "pax_picked_up": 19251,
+            "pax_seconds": 21243675.0,
+            "productivity": 1.140477287167631,
+            "run": "Simulator_Disruption/runs/b0_manhattan_kappa_nowalk/phi1p0_fleet1750_day8_series000_rep0",
+            "slice_duration": 600.0
+          }
+        ],
+        "walk": [
+          {
+            "loaded_s": 9931230.0,
+            "non_idle_s": 10074510.0,
+            "occupancy": 2.2256593594146947,
+            "pax_picked_up": 22726,
+            "pax_seconds": 22103535.0,
+            "productivity": 1.3534752558685237,
+            "run": "Simulator_Disruption/runs/b0_manhattan_sizing_base_njo/phi1p0_fleet1750_day8_series000_rep0",
+            "slice_duration": 600.0
+          }
+        ]
+      }
+    },
+    "1900": {
+      "interpolated_from": [
+        1750,
+        2000
+      ],
+      "kappa_dis": 1.1486939638662632,
+      "kappa_normal": 1.366685498192293
+    },
+    "2000": {
+      "kappa_dis": 1.1541717483320182,
+      "kappa_normal": 1.375492326408139,
+      "occupancy_normal": 2.179522478009914,
+      "occupancy_nowalk": 2.1291112694207204,
+      "runs": {
+        "nowalk": [
+          {
+            "loaded_s": 11243790.0,
+            "non_idle_s": 11499675.0,
+            "occupancy": 2.1291112694207204,
+            "pax_picked_up": 22121,
+            "pax_seconds": 23939280.0,
+            "productivity": 1.1541717483320182,
+            "run": "Simulator_Disruption/runs/b0_manhattan_kappa_nowalk/phi1p0_fleet2000_day8_series000_rep0",
+            "slice_duration": 600.0
+          }
+        ],
+        "walk": [
+          {
+            "loaded_s": 11190270.0,
+            "non_idle_s": 11417730.0,
+            "occupancy": 2.179522478009914,
+            "pax_picked_up": 26175,
+            "pax_seconds": 24389445.0,
+            "productivity": 1.375492326408139,
+            "run": "Simulator_Disruption/runs/b0_manhattan_sizing_base_njo/phi1p0_fleet2000_day8_series000_rep0",
+            "slice_duration": 600.0
+          }
+        ]
+      }
+    },
+    "2400": {
+      "interpolated_from": [
+        2000,
+        2500
+      ],
+      "kappa_dis": 1.1672981306834282,
+      "kappa_normal": 1.3708858328510274
+    },
+    "2500": {
+      "kappa_dis": 1.1705797262712807,
+      "kappa_normal": 1.3697342094617495,
+      "occupancy_normal": 2.008987549837619,
+      "occupancy_nowalk": 2.070420121398293,
+      "runs": {
+        "nowalk": [
+          {
+            "loaded_s": 13828860.0,
+            "non_idle_s": 14289330.0,
+            "occupancy": 2.070420121398293,
+            "pax_picked_up": 27878,
+            "pax_seconds": 28631550.0,
+            "productivity": 1.1705797262712807,
+            "run": "Simulator_Disruption/runs/b0_manhattan_kappa_nowalk/phi1p0_fleet2500_day8_series000_rep0",
+            "slice_duration": 600.0
+          }
+        ],
+        "walk": [
+          {
+            "loaded_s": 13186575.0,
+            "non_idle_s": 13719450.0,
+            "occupancy": 2.008987549837619,
+            "pax_picked_up": 31320,
+            "pax_seconds": 26491665.0,
+            "productivity": 1.3697342094617495,
+            "run": "Simulator_Disruption/runs/b0_manhattan_sizing_base_njo/phi1p0_fleet2500_day8_series000_rep0",
+            "slice_duration": 600.0
+          }
+        ]
+      }
+    },
+    "2750": {
+      "kappa_dis": 1.1757514187968525,
+      "kappa_normal": 1.3535052508653778,
+      "occupancy_normal": 1.9396865201008335,
+      "occupancy_nowalk": 2.0073683773047084,
+      "runs": {
+        "nowalk": [
+          {
+            "loaded_s": 14797695.0,
+            "non_idle_s": 15385395.0,
+            "occupancy": 2.0073683773047084,
+            "pax_picked_up": 30149,
+            "pax_seconds": 29704425.0,
+            "productivity": 1.1757514187968525,
+            "run": "Simulator_Disruption/runs/b0_manhattan_kappa_nowalk/phi1p0_fleet2750_day8_series000_rep0",
+            "slice_duration": 600.0
+          }
+        ],
+        "walk": [
+          {
+            "loaded_s": 13662120.0,
+            "non_idle_s": 14334780.0,
+            "occupancy": 1.9396865201008335,
+            "pax_picked_up": 32337,
+            "pax_seconds": 26500230.0,
+            "productivity": 1.3535052508653778,
+            "run": "Simulator_Disruption/runs/b0_manhattan_sizing_base_njo/phi1p0_fleet2750_day8_series000_rep0",
+            "slice_duration": 600.0
+          }
+        ]
+      }
+    },
+    "2900": {
+      "interpolated_from": [
+        2750,
+        3000
+      ],
+      "kappa_dis": 1.1753374902565346,
+      "kappa_normal": 1.334417191162499
+    },
+    "3000": {
+      "kappa_dis": 1.1750615378963225,
+      "kappa_normal": 1.3216918180272463,
+      "occupancy_normal": 1.8452709351319982,
+      "occupancy_nowalk": 1.9386709342853405,
+      "runs": {
+        "nowalk": [
+          {
+            "loaded_s": 15596520.0,
+            "non_idle_s": 16331400.0,
+            "occupancy": 1.9386709342853405,
+            "pax_picked_up": 31984,
+            "pax_seconds": 30236520.0,
+            "productivity": 1.1750615378963225,
+            "run": "Simulator_Disruption/runs/b0_manhattan_kappa_nowalk/phi1p0_fleet3000_day8_series000_rep0",
+            "slice_duration": 600.0
+          }
+        ],
+        "walk": [
+          {
+            "loaded_s": 14268360.0,
+            "non_idle_s": 15085665.0,
+            "occupancy": 1.8452709351319982,
+            "pax_picked_up": 33231,
+            "pax_seconds": 26328990.0,
+            "productivity": 1.3216918180272463,
+            "run": "Simulator_Disruption/runs/b0_manhattan_sizing_base_njo/phi1p0_fleet3000_day8_series000_rep0",
+            "slice_duration": 600.0
+          }
+        ]
+      }
+    },
+    "3250": {
+      "kappa_dis": 1.1634088633846988,
+      "kappa_normal": 1.299890737857882,
+      "occupancy_normal": 1.7875697658170102,
+      "occupancy_nowalk": 1.869290993448509,
+      "runs": {
+        "nowalk": [
+          {
+            "loaded_s": 16084125.0,
+            "non_idle_s": 16946235.0,
+            "occupancy": 1.869290993448509,
+            "pax_picked_up": 32859,
+            "pax_seconds": 30065910.0,
+            "productivity": 1.1634088633846988,
+            "run": "Simulator_Disruption/runs/b0_manhattan_kappa_nowalk/phi1p0_fleet3250_day8_series000_rep0",
+            "slice_duration": 600.0
+          }
+        ],
+        "walk": [
+          {
+            "loaded_s": 14598840.0,
+            "non_idle_s": 15513150.0,
+            "occupancy": 1.7875697658170102,
+            "pax_picked_up": 33609,
+            "pax_seconds": 26096445.0,
+            "productivity": 1.299890737857882,
+            "run": "Simulator_Disruption/runs/b0_manhattan_sizing_base_njo/phi1p0_fleet3250_day8_series000_rep0",
+            "slice_duration": 600.0
+          }
+        ]
+      }
+    },
+    "3500": {
+      "kappa_dis": 1.1466152539586874,
+      "kappa_normal": 1.2729122425429045,
+      "occupancy_normal": 1.7285134953995003,
+      "occupancy_nowalk": 1.8020872269621167,
+      "runs": {
+        "nowalk": [
+          {
+            "loaded_s": 16533420.0,
+            "non_idle_s": 17520960.0,
+            "occupancy": 1.8020872269621167,
+            "pax_picked_up": 33483,
+            "pax_seconds": 29794665.0,
+            "productivity": 1.1466152539586874,
+            "run": "Simulator_Disruption/runs/b0_manhattan_kappa_nowalk/phi1p0_fleet3500_day8_series000_rep0",
+            "slice_duration": 600.0
+          }
+        ],
+        "walk": [
+          {
+            "loaded_s": 14995110.0,
+            "non_idle_s": 16027185.0,
+            "occupancy": 1.7285134953995003,
+            "pax_picked_up": 34002,
+            "pax_seconds": 25919250.0,
+            "productivity": 1.2729122425429045,
+            "run": "Simulator_Disruption/runs/b0_manhattan_sizing_base_njo/phi1p0_fleet3500_day8_series000_rep0",
+            "slice_duration": 600.0
+          }
+        ]
+      }
+    }
+  },
+  "slice_duration": 600.0
+}

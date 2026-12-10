@@ -1,0 +1,30 @@
+{
+  "ARM_ID": "b2_a8_manhattan_localized",
+  "DESCRIPTION": "B2 main test case: ladder arm A8, Manhattan, LOCALIZED, fleets [3000, 2500, 2000], phi 1/1.5/2/3, 12 series, perfect forecast, calibrated kappa.",
+  "MAP_NAME": "Manhattan",
+  "SCENARIO": {
+    "FAMILY": "LOCALIZED"
+  },
+  "POLICY": "OB",
+  "BASE_REBALANCER": "NJO",
+  "ANTICIPATORY_INCLUDE_WORKING_VEHICLES": true,
+  "FORECAST_ERROR": {
+    "level_id": "PF",
+    "ds_max_m": 0,
+    "dt_std_s": 0
+  },
+  "KAPPA_CALIBRATION_FILE": "calibration/kappa_manhattan.json",
+  "SURGE_EPSILON_LIST": [
+    1.0,
+    1.5,
+    2.0,
+    3.0
+  ],
+  "FLEET_SIZE_LIST": [
+    3000,
+    2500,
+    2000
+  ],
+  "NUM_DISRUPTION_SERIES": 12,
+  "REPEAT_SIMULATION": 1
+}

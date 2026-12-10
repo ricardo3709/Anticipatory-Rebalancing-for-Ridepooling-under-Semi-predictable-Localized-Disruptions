@@ -1,0 +1,26 @@
+{
+  "ARM_ID": "b7b_a6_manhattan_localized_f2500_phi1_t0p559",
+  "DESCRIPTION": "B7 second sweep, DP matched to OB's dispatch count: Manhattan, LOCALIZED, fleet 2500, phi 1, requirement scale 0.559 (OB 377.42 dispatches per run), 12 series.",
+  "MAP_NAME": "Manhattan",
+  "SCENARIO": {
+    "FAMILY": "LOCALIZED"
+  },
+  "POLICY": "DP",
+  "BASE_REBALANCER": "NJO",
+  "ANTICIPATORY_INCLUDE_WORKING_VEHICLES": true,
+  "FORECAST_ERROR": {
+    "level_id": "PF",
+    "ds_max_m": 0,
+    "dt_std_s": 0
+  },
+  "KAPPA_CALIBRATION_FILE": "calibration/kappa_manhattan.json",
+  "REQUIREMENT_SCALE": 0.559,
+  "SURGE_EPSILON_LIST": [
+    1.0
+  ],
+  "FLEET_SIZE_LIST": [
+    2500
+  ],
+  "NUM_DISRUPTION_SERIES": 12,
+  "REPEAT_SIMULATION": 1
+}

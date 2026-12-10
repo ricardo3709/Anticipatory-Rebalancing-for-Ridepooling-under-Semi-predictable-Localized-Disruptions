@@ -1,0 +1,6 @@
+experiments/b8/b8_a1_manhattan_localized_walkon_fine.json
+experiments/b8/b8_a1_manhattan_localized_walkoff_fine_mainfleets.json
+experiments/b8/b8_a1_manhattan_localized_walkoff_fine_f2000.json
+experiments/b8/b8_a1_utrecht_localized_walkon_fine.json
+experiments/b8/b8_a1_utrecht_localized_walkoff_fine_mainfleets.json
+experiments/b8/b8_a1_utrecht_localized_walkoff_fine_f1500.json

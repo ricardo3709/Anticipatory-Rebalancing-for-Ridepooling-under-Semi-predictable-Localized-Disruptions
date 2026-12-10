@@ -1,0 +1,10 @@
+experiments/b4/b4_a2_manhattan_localized.json
+experiments/b4/b4_a3_manhattan_localized.json
+experiments/b4/b4_a4_manhattan_localized.json
+experiments/b4/b4_a5_manhattan_localized.json
+experiments/b4/b4_a7_manhattan_localized.json
+experiments/b4/b4_a2_utrecht_localized.json
+experiments/b4/b4_a3_utrecht_localized.json
+experiments/b4/b4_a4_utrecht_localized.json
+experiments/b4/b4_a5_utrecht_localized.json
+experiments/b4/b4_a7_utrecht_localized.json

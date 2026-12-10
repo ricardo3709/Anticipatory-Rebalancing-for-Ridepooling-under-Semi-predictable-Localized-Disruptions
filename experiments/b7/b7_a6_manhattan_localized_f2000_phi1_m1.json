@@ -1,0 +1,26 @@
+{
+  "ARM_ID": "b7_a6_manhattan_localized_f2000_phi1_m1",
+  "DESCRIPTION": "B7 DP matched to OB's dispatch count: Manhattan, LOCALIZED, fleet 2000, phi 1, requirement scale 0.307 = 1 x guess 0.3074 (OB 238.5 / DP 775.92 dispatches per run), 12 series.",
+  "MAP_NAME": "Manhattan",
+  "SCENARIO": {
+    "FAMILY": "LOCALIZED"
+  },
+  "POLICY": "DP",
+  "BASE_REBALANCER": "NJO",
+  "ANTICIPATORY_INCLUDE_WORKING_VEHICLES": true,
+  "FORECAST_ERROR": {
+    "level_id": "PF",
+    "ds_max_m": 0,
+    "dt_std_s": 0
+  },
+  "KAPPA_CALIBRATION_FILE": "calibration/kappa_manhattan.json",
+  "REQUIREMENT_SCALE": 0.307,
+  "SURGE_EPSILON_LIST": [
+    1.0
+  ],
+  "FLEET_SIZE_LIST": [
+    2000
+  ],
+  "NUM_DISRUPTION_SERIES": 12,
+  "REPEAT_SIMULATION": 1
+}

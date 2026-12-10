@@ -1,0 +1,10 @@
+experiments/b0/b0_manhattan_sizing_base_none.json
+experiments/b0/b0_manhattan_sizing_base_njo.json
+experiments/b0/b0_manhattan_kappa_nowalk.json
+experiments/b0/b0_manhattan_exposure_current.json
+experiments/b0/b0_manhattan_exposure_localized.json
+experiments/b0/b0_utrecht_sizing_base_none.json
+experiments/b0/b0_utrecht_sizing_base_njo.json
+experiments/b0/b0_utrecht_kappa_nowalk.json
+experiments/b0/b0_utrecht_exposure_current.json
+experiments/b0/b0_utrecht_exposure_localized.json

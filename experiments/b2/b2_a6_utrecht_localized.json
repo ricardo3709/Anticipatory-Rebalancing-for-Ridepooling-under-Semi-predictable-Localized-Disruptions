@@ -1,0 +1,30 @@
+{
+  "ARM_ID": "b2_a6_utrecht_localized",
+  "DESCRIPTION": "B2 main test case: ladder arm A6, Utrecht, LOCALIZED, fleets [3500, 2500, 1500], phi 1/1.5/2/3, 12 series, perfect forecast, calibrated kappa.",
+  "MAP_NAME": "Utrecht",
+  "SCENARIO": {
+    "FAMILY": "LOCALIZED"
+  },
+  "POLICY": "DP",
+  "BASE_REBALANCER": "NJO",
+  "ANTICIPATORY_INCLUDE_WORKING_VEHICLES": true,
+  "FORECAST_ERROR": {
+    "level_id": "PF",
+    "ds_max_m": 0,
+    "dt_std_s": 0
+  },
+  "KAPPA_CALIBRATION_FILE": "calibration/kappa_utrecht.json",
+  "SURGE_EPSILON_LIST": [
+    1.0,
+    1.5,
+    2.0,
+    3.0
+  ],
+  "FLEET_SIZE_LIST": [
+    3500,
+    2500,
+    1500
+  ],
+  "NUM_DISRUPTION_SERIES": 12,
+  "REPEAT_SIMULATION": 1
+}

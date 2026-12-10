@@ -1,0 +1,28 @@
+{
+  "ARM_ID": "b6_a8_utrecht_localized_phi0p5",
+  "DESCRIPTION": "B6 forecast error PHI0P5: ladder arm A8, Utrecht, LOCALIZED, fleet [2500], phi 2/3, 12 series.",
+  "MAP_NAME": "Utrecht",
+  "SCENARIO": {
+    "FAMILY": "LOCALIZED"
+  },
+  "POLICY": "OB",
+  "BASE_REBALANCER": "NJO",
+  "ANTICIPATORY_INCLUDE_WORKING_VEHICLES": true,
+  "FORECAST_ERROR": {
+    "level_id": "PHI0P5",
+    "ds_max_m": 1000,
+    "dt_std_s": 300
+  },
+  "DEMAND_FORECAST_MODE": "MISSPECIFIED",
+  "PHI_FACTOR": 0.5,
+  "KAPPA_CALIBRATION_FILE": "calibration/kappa_utrecht.json",
+  "SURGE_EPSILON_LIST": [
+    2.0,
+    3.0
+  ],
+  "FLEET_SIZE_LIST": [
+    2500
+  ],
+  "NUM_DISRUPTION_SERIES": 12,
+  "REPEAT_SIMULATION": 1
+}
