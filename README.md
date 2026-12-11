@@ -9,6 +9,8 @@ The run-level outputs and the input data are too large for git and are
 deposited separately:
 
 > **Data deposit:** https://doi.org/10.5281/zenodo.25028458
+>
+> **Archived code (release v1.0.0):** https://doi.org/10.5281/zenodo.25074763
 
 ## What is where
 
@@ -136,5 +138,5 @@ from this release, and fields added in later versions of the code).
 * The Manhattan requests are derived from the NYC TLC trip records and keep
   the terms of that source.
 
-Please cite the paper and the data deposit (doi:10.5281/zenodo.25028458) when
-using this material.
+Please cite the paper, the data deposit (doi:10.5281/zenodo.25028458) and the
+archived code (doi:10.5281/zenodo.25074763) when using this material.
