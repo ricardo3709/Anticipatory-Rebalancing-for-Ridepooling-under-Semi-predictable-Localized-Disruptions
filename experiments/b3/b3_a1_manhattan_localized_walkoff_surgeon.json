@@ -1,0 +1,27 @@
+{
+  "ARM_ID": "b3_a1_manhattan_localized_walkoff_surgeon",
+  "DESCRIPTION": "B3 2x2 cell (walkoff_surgeon): ladder arm A1, Manhattan, LOCALIZED, main fleets [3000, 2500], phi 2, 12 series.",
+  "MAP_NAME": "Manhattan",
+  "SCENARIO": {
+    "FAMILY": "LOCALIZED"
+  },
+  "POLICY": "NONE",
+  "BASE_REBALANCER": "NJO",
+  "FORECAST_ERROR": {
+    "level_id": "PF",
+    "ds_max_m": 0,
+    "dt_std_s": 0
+  },
+  "KAPPA_CALIBRATION_FILE": "calibration/kappa_manhattan.json",
+  "WALK_RESTRICTION": false,
+  "KAPPA_FOR_UNRESTRICTED_EVENTS": "normal",
+  "SURGE_EPSILON_LIST": [
+    2.0
+  ],
+  "FLEET_SIZE_LIST": [
+    3000,
+    2500
+  ],
+  "NUM_DISRUPTION_SERIES": 12,
+  "REPEAT_SIMULATION": 1
+}

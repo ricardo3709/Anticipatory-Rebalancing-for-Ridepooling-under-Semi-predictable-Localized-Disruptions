@@ -1,0 +1,15 @@
+# Python packages for the Gadi venv (module load python3/3.11.0; then
+#   python3 -m venv $HOME/.venvs/disruption-r1
+#   . $HOME/.venvs/disruption-r1/bin/activate
+#   pip install -r requirements-gadi.txt
+# on a login node, which has internet access). Same versions as the local
+# environment (environment.yml); all have Python 3.11 wheels.
+# scipy is required (sparse matrices in src/rebalancer/wave_balance.py,
+# Wilcoxon test in analysis/paired.py).
+numpy==2.0.2
+pandas==2.2.3
+scipy==1.13.1
+matplotlib==3.9.4
+tqdm==4.67.1
+python-dateutil==2.9.0.post0
+gurobipy==12.0.2

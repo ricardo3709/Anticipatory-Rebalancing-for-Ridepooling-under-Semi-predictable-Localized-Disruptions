@@ -1,0 +1,26 @@
+{
+  "ARM_ID": "b4_a7_manhattan_localized",
+  "DESCRIPTION": "B4 ladder arm A7: Manhattan, LOCALIZED, fleet [2500], phi 2/3, 12 series.",
+  "MAP_NAME": "Manhattan",
+  "SCENARIO": {
+    "FAMILY": "LOCALIZED"
+  },
+  "POLICY": "OB",
+  "BASE_REBALANCER": "NJO",
+  "ANTICIPATORY_INCLUDE_WORKING_VEHICLES": false,
+  "FORECAST_ERROR": {
+    "level_id": "PF",
+    "ds_max_m": 0,
+    "dt_std_s": 0
+  },
+  "KAPPA_CALIBRATION_FILE": "calibration/kappa_manhattan.json",
+  "SURGE_EPSILON_LIST": [
+    2.0,
+    3.0
+  ],
+  "FLEET_SIZE_LIST": [
+    2500
+  ],
+  "NUM_DISRUPTION_SERIES": 12,
+  "REPEAT_SIMULATION": 1
+}

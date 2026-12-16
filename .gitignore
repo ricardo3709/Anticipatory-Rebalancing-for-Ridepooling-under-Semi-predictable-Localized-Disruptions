@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.DS_Store
+
+# Input data and run outputs come from the data deposit, not from git
+Simulator_Disruption/NYC
+Simulator_Disruption/Utrecht
+Simulator_Disruption/runs/
+inputs/
+*.tar
+check/
+output/

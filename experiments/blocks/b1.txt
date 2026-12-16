@@ -1,0 +1,8 @@
+experiments/b1/b1_a0_manhattan_current.json
+experiments/b1/b1_a1_manhattan_current.json
+experiments/b1/b1_a6_manhattan_current.json
+experiments/b1/b1_a8_manhattan_current.json
+experiments/b1/b1_a0_utrecht_current.json
+experiments/b1/b1_a1_utrecht_current.json
+experiments/b1/b1_a6_utrecht_current.json
+experiments/b1/b1_a8_utrecht_current.json

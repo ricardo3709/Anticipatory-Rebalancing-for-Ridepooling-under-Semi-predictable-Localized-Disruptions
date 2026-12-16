@@ -1,0 +1,134 @@
+#!/bin/bash
+#PBS -N disruption_arms
+#PBS -P PROJECT
+#PBS -q normalsr
+#PBS -l ncpus=104
+#PBS -l mem=500GB
+#PBS -l jobfs=100GB
+#PBS -l walltime=24:00:00
+#PBS -l storage=scratch/PROJECT
+#PBS -l wd
+#PBS -j oe
+
+# One full Sapphire Rapids node (104 cores, 500 GB) running SEVERAL small
+# experiment arms at the same time, one runner process per arm.
+#
+# For blocks whose arms hold only a few runs each (b7: 12 runs per arm), one
+# node per arm would leave most of the node idle. NCI/submit_block.sh packs
+# such arms when NCI_PACK_ARMS=1: it fills each job with arms until their runs
+# add up to NCI_WORKER_PROCESSES and submits this script with the list.
+#
+#   ARM_LIST_FILE   text file, one arm per line: <run spec path><TAB><runs>
+#   NCI_RUNNER_ARGS extra arguments for NCI/main_parallel_nci.py (checks only,
+#                   e.g. --dry-run on a login node: bash <this script>)
+#
+# Every arm writes its own log NCI/logs/<job id>_<arm>.log. The job fails if
+# any arm fails. As with the one-arm script, a resubmitted block skips the
+# runs that are complete.
+
+set -uo pipefail
+
+module load python3/3.11.0
+
+: "${NCI_PYTHON_VENV:=$HOME/.venvs/disruption-r1}"
+if [[ ! -f "${NCI_PYTHON_VENV}/bin/activate" ]]; then
+    echo "Python virtual environment not found: ${NCI_PYTHON_VENV}" >&2
+    exit 2
+fi
+. "${NCI_PYTHON_VENV}/bin/activate"
+
+: "${GRB_LICENSE_FILE:=$HOME/gurobi.lic}"
+export GRB_LICENSE_FILE
+if [[ ! -r "${GRB_LICENSE_FILE}" ]]; then
+    echo "Gurobi licence file not found or unreadable: ${GRB_LICENSE_FILE}" >&2
+    exit 3
+fi
+
+# One thread per worker process (numerical libraries and Gurobi).
+export OMP_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1
+export MKL_NUM_THREADS=1
+export VECLIB_MAXIMUM_THREADS=1
+export NUMEXPR_NUM_THREADS=1
+export NCI_GUROBI_THREADS=1
+
+PROJECT_ROOT="${PBS_O_WORKDIR:-$PWD}"
+if [[ ! -d "${PROJECT_ROOT}/Simulator_Disruption" ]]; then
+    echo "Submit from the repository root; Simulator_Disruption not found under ${PROJECT_ROOT}" >&2
+    exit 4
+fi
+cd "${PROJECT_ROOT}"
+mkdir -p NCI/logs
+
+: "${ARM_LIST_FILE:?set ARM_LIST_FILE (qsub -v ARM_LIST_FILE=<file>)}"
+: "${NCI_RUNNER_ARGS:=}"
+if [[ ! -f "${ARM_LIST_FILE}" ]]; then
+    echo "Arm list not found (relative to ${PROJECT_ROOT}): ${ARM_LIST_FILE}" >&2
+    exit 5
+fi
+
+JOB="${PBS_JOBID:-manual}"
+echo "============================================================"
+echo "Job ID:          ${JOB}"
+echo "Host:            $(hostname)"
+echo "Project root:    ${PROJECT_ROOT}"
+echo "Python:          $(command -v python3)"
+echo "PBS_NCPUS:       ${PBS_NCPUS:-unset}"
+echo "Arm list:        ${ARM_LIST_FILE}"
+echo "Gurobi licence:  ${GRB_LICENSE_FILE}"
+echo "Start time:      $(date)"
+echo "============================================================"
+
+# Fail at once if gurobipy or the token server cannot be used from this node.
+python3 - <<'PY' || exit 6
+import gurobipy as gp
+m = gp.Model("nci_license_test")
+m.Params.OutputFlag = 0
+m.Params.Threads = 1
+x = m.addVar(lb=0.0, ub=1.0, name="x")
+m.setObjective(x, gp.GRB.MAXIMIZE)
+m.optimize()
+assert m.Status == gp.GRB.OPTIMAL, m.Status
+print("Gurobi licence test successful.")
+m.dispose()
+PY
+
+PIDS=()
+NAMES=()
+while IFS=$'\t' read -r ARM RUNS || [[ -n "${ARM}" ]]; do
+    [[ -z "${ARM}" ]] && continue
+    if [[ ! -f "${ARM}" ]]; then
+        echo "Run spec not found: ${ARM}" >&2
+        exit 5
+    fi
+    if ! [[ "${RUNS}" =~ ^[0-9]+$ ]] || (( RUNS == 0 )); then
+        echo "No run count for ${ARM} in ${ARM_LIST_FILE}" >&2
+        exit 5
+    fi
+    NAME="$(basename "${ARM}" .json)"
+    SPEC="$(cd "$(dirname "${ARM}")" && pwd)/$(basename "${ARM}")"
+    echo "Starting ${NAME} (${RUNS} runs) at $(date)"
+    # shellcheck disable=SC2086
+    SIM_RUN_SPEC="${SPEC}" python3 NCI/main_parallel_nci.py --processes "${RUNS}" ${NCI_RUNNER_ARGS} \
+        > "NCI/logs/${JOB}_${NAME}.log" 2>&1 &
+    PIDS+=("$!")
+    NAMES+=("${NAME}")
+done < "${ARM_LIST_FILE}"
+
+if (( ${#PIDS[@]} == 0 )); then
+    echo "No arm in ${ARM_LIST_FILE}" >&2
+    exit 5
+fi
+
+FAILED=0
+for i in "${!PIDS[@]}"; do
+    if wait "${PIDS[$i]}"; then
+        echo "Finished ${NAMES[$i]} at $(date)"
+    else
+        echo "FAILED ${NAMES[$i]} (exit status $?); see NCI/logs/${JOB}_${NAMES[$i]}.log" >&2
+        FAILED=1
+    fi
+done
+
+echo "All arms of the job ended at $(date); failed: ${FAILED}"
+exit "${FAILED}"

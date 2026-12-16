@@ -1,0 +1,26 @@
+{
+  "ARM_ID": "b0_utrecht_kappa_nowalk",
+  "DESCRIPTION": "B0 kappa_dis calibration (E10): Utrecht, POLICY=NONE, benchmark NJO, no events, walking removed for every request (city-wide), every grid fleet. kappa_normal comes from b0_utrecht_sizing_base_njo (same runs with walking).",
+  "MAP_NAME": "Utrecht",
+  "SCENARIO": {
+    "FAMILY": "NO_EVENTS"
+  },
+  "POLICY": "NONE",
+  "BASE_REBALANCER": "NJO",
+  "WALK_RESTRICTION_CITYWIDE": true,
+  "SURGE_EPSILON_LIST": [
+    1.0
+  ],
+  "FLEET_SIZE_LIST": [
+    1000,
+    1250,
+    1500,
+    2000,
+    2500,
+    3000,
+    3500,
+    4000
+  ],
+  "NUM_DISRUPTION_SERIES": 1,
+  "REPEAT_SIMULATION": 1
+}

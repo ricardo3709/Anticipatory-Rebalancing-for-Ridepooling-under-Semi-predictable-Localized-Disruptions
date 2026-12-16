@@ -1,0 +1,29 @@
+{
+  "ARM_ID": "b8_a1_utrecht_localized_walkon_fine",
+  "DESCRIPTION": "B8 fine surge grid (walking restricted): ladder arm A1, Utrecht, LOCALIZED, fleets [1500, 2500, 3500], phi 1.25/1.75/2.5, 12 series; fills the grid phi 1-3 x walking around B2 and B3.",
+  "MAP_NAME": "Utrecht",
+  "SCENARIO": {
+    "FAMILY": "LOCALIZED"
+  },
+  "POLICY": "NONE",
+  "BASE_REBALANCER": "NJO",
+  "FORECAST_ERROR": {
+    "level_id": "PF",
+    "ds_max_m": 0,
+    "dt_std_s": 0
+  },
+  "KAPPA_CALIBRATION_FILE": "calibration/kappa_utrecht.json",
+  "WALK_RESTRICTION": true,
+  "SURGE_EPSILON_LIST": [
+    1.25,
+    1.75,
+    2.5
+  ],
+  "FLEET_SIZE_LIST": [
+    1500,
+    2500,
+    3500
+  ],
+  "NUM_DISRUPTION_SERIES": 12,
+  "REPEAT_SIMULATION": 1
+}

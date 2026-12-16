@@ -1,0 +1,25 @@
+{
+  "ARM_ID": "b0_utrecht_sizing_base_none",
+  "DESCRIPTION": "B0 fleet sizing (E14): Utrecht, POLICY=NONE, benchmark NONE, no events, full-length runs.",
+  "MAP_NAME": "Utrecht",
+  "SCENARIO": {
+    "FAMILY": "NO_EVENTS"
+  },
+  "POLICY": "NONE",
+  "BASE_REBALANCER": "NONE",
+  "SURGE_EPSILON_LIST": [
+    1.0
+  ],
+  "FLEET_SIZE_LIST": [
+    1000,
+    1250,
+    1500,
+    2000,
+    2500,
+    3000,
+    3500,
+    4000
+  ],
+  "NUM_DISRUPTION_SERIES": 1,
+  "REPEAT_SIMULATION": 1
+}

@@ -1,0 +1,443 @@
+{
+  "what": "Starting requirement scale for DP matched to OB's dispatch count: OB dispatches / DP dispatches per run at the default settings (12 series).",
+  "source": "pooled.csv of analysis/reproduce.py over blocks b1 and b2",
+  "factors": [
+    0.8,
+    1.0,
+    1.25
+  ],
+  "regimes": [
+    {
+      "city": "Manhattan",
+      "family": "CURRENT",
+      "fleet": 2000,
+      "phi": 1.0,
+      "ob_dispatches": 2153.17,
+      "dp_dispatches": 4865.83,
+      "guess": 0.4425
+    },
+    {
+      "city": "Manhattan",
+      "family": "CURRENT",
+      "fleet": 2000,
+      "phi": 1.5,
+      "ob_dispatches": 1850.75,
+      "dp_dispatches": 5157.5,
+      "guess": 0.3588
+    },
+    {
+      "city": "Manhattan",
+      "family": "CURRENT",
+      "fleet": 2000,
+      "phi": 2.0,
+      "ob_dispatches": 1755.92,
+      "dp_dispatches": 5217.5,
+      "guess": 0.3365
+    },
+    {
+      "city": "Manhattan",
+      "family": "CURRENT",
+      "fleet": 2000,
+      "phi": 3.0,
+      "ob_dispatches": 1665.83,
+      "dp_dispatches": 5314.42,
+      "guess": 0.3135
+    },
+    {
+      "city": "Manhattan",
+      "family": "CURRENT",
+      "fleet": 2500,
+      "phi": 1.0,
+      "ob_dispatches": 3229.0,
+      "dp_dispatches": 5623.33,
+      "guess": 0.5742
+    },
+    {
+      "city": "Manhattan",
+      "family": "CURRENT",
+      "fleet": 2500,
+      "phi": 1.5,
+      "ob_dispatches": 2675.08,
+      "dp_dispatches": 6370.17,
+      "guess": 0.4199
+    },
+    {
+      "city": "Manhattan",
+      "family": "CURRENT",
+      "fleet": 2500,
+      "phi": 2.0,
+      "ob_dispatches": 2485.58,
+      "dp_dispatches": 6546.17,
+      "guess": 0.3797
+    },
+    {
+      "city": "Manhattan",
+      "family": "CURRENT",
+      "fleet": 2500,
+      "phi": 3.0,
+      "ob_dispatches": 2328.33,
+      "dp_dispatches": 6626.67,
+      "guess": 0.3514
+    },
+    {
+      "city": "Manhattan",
+      "family": "CURRENT",
+      "fleet": 3000,
+      "phi": 1.0,
+      "ob_dispatches": 4074.08,
+      "dp_dispatches": 5841.17,
+      "guess": 0.6975
+    },
+    {
+      "city": "Manhattan",
+      "family": "CURRENT",
+      "fleet": 3000,
+      "phi": 1.5,
+      "ob_dispatches": 3729.67,
+      "dp_dispatches": 7400.33,
+      "guess": 0.504
+    },
+    {
+      "city": "Manhattan",
+      "family": "CURRENT",
+      "fleet": 3000,
+      "phi": 2.0,
+      "ob_dispatches": 3294.67,
+      "dp_dispatches": 7719.25,
+      "guess": 0.4268
+    },
+    {
+      "city": "Manhattan",
+      "family": "CURRENT",
+      "fleet": 3000,
+      "phi": 3.0,
+      "ob_dispatches": 3006.58,
+      "dp_dispatches": 7901.25,
+      "guess": 0.3805
+    },
+    {
+      "city": "Manhattan",
+      "family": "LOCALIZED",
+      "fleet": 2000,
+      "phi": 1.0,
+      "ob_dispatches": 365.75,
+      "dp_dispatches": 698.33,
+      "guess": 0.5237
+    },
+    {
+      "city": "Manhattan",
+      "family": "LOCALIZED",
+      "fleet": 2000,
+      "phi": 1.5,
+      "ob_dispatches": 417.83,
+      "dp_dispatches": 1134.08,
+      "guess": 0.3684
+    },
+    {
+      "city": "Manhattan",
+      "family": "LOCALIZED",
+      "fleet": 2000,
+      "phi": 2.0,
+      "ob_dispatches": 451.83,
+      "dp_dispatches": 1539.58,
+      "guess": 0.2935
+    },
+    {
+      "city": "Manhattan",
+      "family": "LOCALIZED",
+      "fleet": 2000,
+      "phi": 3.0,
+      "ob_dispatches": 481.08,
+      "dp_dispatches": 2041.5,
+      "guess": 0.2357
+    },
+    {
+      "city": "Manhattan",
+      "family": "LOCALIZED",
+      "fleet": 2500,
+      "phi": 1.0,
+      "ob_dispatches": 484.17,
+      "dp_dispatches": 586.0,
+      "guess": 0.8262
+    },
+    {
+      "city": "Manhattan",
+      "family": "LOCALIZED",
+      "fleet": 2500,
+      "phi": 1.5,
+      "ob_dispatches": 638.0,
+      "dp_dispatches": 1013.58,
+      "guess": 0.6294
+    },
+    {
+      "city": "Manhattan",
+      "family": "LOCALIZED",
+      "fleet": 2500,
+      "phi": 2.0,
+      "ob_dispatches": 712.42,
+      "dp_dispatches": 1443.42,
+      "guess": 0.4936
+    },
+    {
+      "city": "Manhattan",
+      "family": "LOCALIZED",
+      "fleet": 2500,
+      "phi": 3.0,
+      "ob_dispatches": 787.08,
+      "dp_dispatches": 2141.33,
+      "guess": 0.3676
+    },
+    {
+      "city": "Manhattan",
+      "family": "LOCALIZED",
+      "fleet": 3000,
+      "phi": 1.0,
+      "ob_dispatches": 468.83,
+      "dp_dispatches": 504.33,
+      "guess": 0.9296
+    },
+    {
+      "city": "Manhattan",
+      "family": "LOCALIZED",
+      "fleet": 3000,
+      "phi": 1.5,
+      "ob_dispatches": 709.67,
+      "dp_dispatches": 857.5,
+      "guess": 0.8276
+    },
+    {
+      "city": "Manhattan",
+      "family": "LOCALIZED",
+      "fleet": 3000,
+      "phi": 2.0,
+      "ob_dispatches": 883.42,
+      "dp_dispatches": 1270.0,
+      "guess": 0.6956
+    },
+    {
+      "city": "Manhattan",
+      "family": "LOCALIZED",
+      "fleet": 3000,
+      "phi": 3.0,
+      "ob_dispatches": 1074.25,
+      "dp_dispatches": 2061.83,
+      "guess": 0.521
+    },
+    {
+      "city": "Utrecht",
+      "family": "CURRENT",
+      "fleet": 1500,
+      "phi": 1.0,
+      "ob_dispatches": 1591.5,
+      "dp_dispatches": 3213.0,
+      "guess": 0.4953
+    },
+    {
+      "city": "Utrecht",
+      "family": "CURRENT",
+      "fleet": 1500,
+      "phi": 1.5,
+      "ob_dispatches": 1715.33,
+      "dp_dispatches": 4104.33,
+      "guess": 0.4179
+    },
+    {
+      "city": "Utrecht",
+      "family": "CURRENT",
+      "fleet": 1500,
+      "phi": 2.0,
+      "ob_dispatches": 1715.58,
+      "dp_dispatches": 4600.75,
+      "guess": 0.3729
+    },
+    {
+      "city": "Utrecht",
+      "family": "CURRENT",
+      "fleet": 1500,
+      "phi": 3.0,
+      "ob_dispatches": 1645.17,
+      "dp_dispatches": 5049.08,
+      "guess": 0.3258
+    },
+    {
+      "city": "Utrecht",
+      "family": "CURRENT",
+      "fleet": 2500,
+      "phi": 1.0,
+      "ob_dispatches": 2689.08,
+      "dp_dispatches": 3356.0,
+      "guess": 0.8013
+    },
+    {
+      "city": "Utrecht",
+      "family": "CURRENT",
+      "fleet": 2500,
+      "phi": 1.5,
+      "ob_dispatches": 3491.08,
+      "dp_dispatches": 5246.83,
+      "guess": 0.6654
+    },
+    {
+      "city": "Utrecht",
+      "family": "CURRENT",
+      "fleet": 2500,
+      "phi": 2.0,
+      "ob_dispatches": 3850.08,
+      "dp_dispatches": 6466.67,
+      "guess": 0.5954
+    },
+    {
+      "city": "Utrecht",
+      "family": "CURRENT",
+      "fleet": 2500,
+      "phi": 3.0,
+      "ob_dispatches": 3918.75,
+      "dp_dispatches": 7905.92,
+      "guess": 0.4957
+    },
+    {
+      "city": "Utrecht",
+      "family": "CURRENT",
+      "fleet": 3500,
+      "phi": 1.0,
+      "ob_dispatches": 2554.08,
+      "dp_dispatches": 2606.83,
+      "guess": 0.9798
+    },
+    {
+      "city": "Utrecht",
+      "family": "CURRENT",
+      "fleet": 3500,
+      "phi": 1.5,
+      "ob_dispatches": 4274.17,
+      "dp_dispatches": 4947.5,
+      "guess": 0.8639
+    },
+    {
+      "city": "Utrecht",
+      "family": "CURRENT",
+      "fleet": 3500,
+      "phi": 2.0,
+      "ob_dispatches": 5340.5,
+      "dp_dispatches": 6882.5,
+      "guess": 0.776
+    },
+    {
+      "city": "Utrecht",
+      "family": "CURRENT",
+      "fleet": 3500,
+      "phi": 3.0,
+      "ob_dispatches": 6351.5,
+      "dp_dispatches": 9639.25,
+      "guess": 0.6589
+    },
+    {
+      "city": "Utrecht",
+      "family": "LOCALIZED",
+      "fleet": 1500,
+      "phi": 1.0,
+      "ob_dispatches": 343.42,
+      "dp_dispatches": 508.17,
+      "guess": 0.6758
+    },
+    {
+      "city": "Utrecht",
+      "family": "LOCALIZED",
+      "fleet": 1500,
+      "phi": 1.5,
+      "ob_dispatches": 386.42,
+      "dp_dispatches": 799.08,
+      "guess": 0.4836
+    },
+    {
+      "city": "Utrecht",
+      "family": "LOCALIZED",
+      "fleet": 1500,
+      "phi": 2.0,
+      "ob_dispatches": 413.42,
+      "dp_dispatches": 1035.92,
+      "guess": 0.3991
+    },
+    {
+      "city": "Utrecht",
+      "family": "LOCALIZED",
+      "fleet": 1500,
+      "phi": 3.0,
+      "ob_dispatches": 463.67,
+      "dp_dispatches": 1355.75,
+      "guess": 0.342
+    },
+    {
+      "city": "Utrecht",
+      "family": "LOCALIZED",
+      "fleet": 2500,
+      "phi": 1.0,
+      "ob_dispatches": 388.33,
+      "dp_dispatches": 394.0,
+      "guess": 0.9856
+    },
+    {
+      "city": "Utrecht",
+      "family": "LOCALIZED",
+      "fleet": 2500,
+      "phi": 1.5,
+      "ob_dispatches": 589.42,
+      "dp_dispatches": 603.83,
+      "guess": 0.9761
+    },
+    {
+      "city": "Utrecht",
+      "family": "LOCALIZED",
+      "fleet": 2500,
+      "phi": 2.0,
+      "ob_dispatches": 729.17,
+      "dp_dispatches": 827.08,
+      "guess": 0.8816
+    },
+    {
+      "city": "Utrecht",
+      "family": "LOCALIZED",
+      "fleet": 2500,
+      "phi": 3.0,
+      "ob_dispatches": 925.25,
+      "dp_dispatches": 1373.58,
+      "guess": 0.6736
+    },
+    {
+      "city": "Utrecht",
+      "family": "LOCALIZED",
+      "fleet": 3500,
+      "phi": 1.0,
+      "ob_dispatches": 312.0,
+      "dp_dispatches": 313.17,
+      "guess": 0.9963
+    },
+    {
+      "city": "Utrecht",
+      "family": "LOCALIZED",
+      "fleet": 3500,
+      "phi": 1.5,
+      "ob_dispatches": 509.5,
+      "dp_dispatches": 510.67,
+      "guess": 0.9977
+    },
+    {
+      "city": "Utrecht",
+      "family": "LOCALIZED",
+      "fleet": 3500,
+      "phi": 2.0,
+      "ob_dispatches": 707.42,
+      "dp_dispatches": 706.42,
+      "guess": 1.0014
+    },
+    {
+      "city": "Utrecht",
+      "family": "LOCALIZED",
+      "fleet": 3500,
+      "phi": 3.0,
+      "ob_dispatches": 1112.08,
+      "dp_dispatches": 1136.92,
+      "guess": 0.9782
+    }
+  ]
+}

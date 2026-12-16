@@ -1,0 +1,20 @@
+# Local environment (conda env "ridepooling", macOS arm64), with the exact
+# versions installed there.
+# Gurobi: gurobipy 12.0.2 (Gurobi Optimizer 12.0.2); a licence is required
+# (academic, or the NCI / university token server on Gadi: GRB_LICENSE_FILE).
+# On Gadi the jobs use a venv on Python 3.11 instead: see requirements-gadi.txt.
+name: ridepooling
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.9.21
+  - pip
+  - python-dateutil=2.9.0.post0
+  - pip:
+      - numpy==2.0.2
+      - pandas==2.2.3
+      - scipy==1.13.1
+      - matplotlib==3.9.4
+      - tqdm==4.67.1
+      - gurobipy==12.0.2

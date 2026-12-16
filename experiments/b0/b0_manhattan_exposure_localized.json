@@ -1,0 +1,18 @@
+{
+  "ARM_ID": "b0_manhattan_exposure_localized",
+  "DESCRIPTION": "B0 exposure (E12/E13): Manhattan, family LOCALIZED, POLICY=NONE, benchmark NJO, phi 2.0, 12 series, one fleet (exposure does not depend on fleet or policy).",
+  "MAP_NAME": "Manhattan",
+  "SCENARIO": {
+    "FAMILY": "LOCALIZED"
+  },
+  "POLICY": "NONE",
+  "BASE_REBALANCER": "NJO",
+  "SURGE_EPSILON_LIST": [
+    2.0
+  ],
+  "FLEET_SIZE_LIST": [
+    2000
+  ],
+  "NUM_DISRUPTION_SERIES": 12,
+  "REPEAT_SIMULATION": 1
+}
