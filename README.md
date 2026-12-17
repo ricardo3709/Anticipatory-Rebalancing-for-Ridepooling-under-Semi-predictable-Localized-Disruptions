@@ -10,6 +10,10 @@ deposited separately:
 
 > **Data deposit:** https://doi.org/10.6084/m9.figshare.35351065
 
+Release v1.0.0 of this repository is archived with its own DOI:
+
+> **Code archive:** https://doi.org/10.6084/m9.figshare.35351596
+
 ## What is where
 
 | Path | Content |
@@ -152,5 +156,5 @@ are not part of this release).
 * The Manhattan requests are derived from the NYC TLC trip records and keep
   the terms of that source.
 
-Please cite the paper and the data deposit (doi:10.6084/m9.figshare.35351065) when
-using this material.
+Please cite the paper, the data deposit (doi:10.6084/m9.figshare.35351065) and
+the code archive (doi:10.6084/m9.figshare.35351596) when using this material.
